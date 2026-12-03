@@ -1,0 +1,151 @@
+﻿
+# Day 2 Findings â€” Campus Placement Notice Extractor
+
+## 1. Purpose
+
+This document records observations from three placement-related documents before implementation of the Campus Placement Notice Extractor.
+
+The findings are divided into:
+- Observed: Information explicitly present in the source documents.
+- Assumed: Interpretations that need confirmation.
+- Question: Information that should be clarified with the placement data owner.
+
+The purpose is to understand the structure and variability of real placement documents without inventing missing information.
+
+---
+
+## 2. Input 1 â€” Grazitti Technologies
+
+**Source:** Grazitti Technologies â€” Associate Analyst, Cyber Security
+**Document type:** Job description
+**Pages reviewed:** 1â€“2
+
+### Observed
+- The job title is Associate Analyst â€“ Cyber Security.
+- Employment location is Panchkula, Haryana.
+- Experience is listed as Freshersâ€“1 Year; candidates with up to 2 years may be considered.
+- Bachelor's or Master's degree in Computer Science, IT, Computer Applications or a related technical discipline is required.
+- The document contains detailed technical skills, tools, responsibilities and preferred certifications.
+- No salary or CTC value is stated in the document.
+- No application deadline is stated in the document.
+
+### Assumed
+- Salary may be communicated separately by the placement team or company.
+- The experience range may be used as an eligibility criterion.
+- The document appears to describe one specific job role.
+
+These interpretations need confirmation.
+
+### Questions
+1. Should salary remain null when it is not mentioned in a placement document?
+2. Should the extractor preserve the complete experience range, including the "up to 2 years may be considered" condition?
+3. Are preferred certifications separate from mandatory eligibility criteria?
+
+---
+
+## 3. Input 2 â€” Mindseekers
+
+**Source:** Mindseekers â€” Job Description
+**Document type:** Job description
+**Pages reviewed:** 1â€“3
+
+### Observed
+- The designation is Business Development Executive / Pre-Sales Executive.
+- The document lists BTech (CSE, IT, etc.), BCA, BBA, MCA and MBA qualifications.
+- It mentions freshers or experienced candidates, with preference for experienced candidates.
+- Compensation differs by qualification:
+  - Engineering / MBA / MCA: â‚¹8.0 LPA (â‚¹6.0 LPA fixed + â‚¹2.0 LPA variable).
+  - BBA / BCA: â‚¹5.5 LPA (â‚¹4.5 LPA fixed + â‚¹1.0 LPA variable).
+- The extracted text from some sections is unclear or incomplete.
+- No application deadline is visible in the extracted content.
+
+### Assumed
+- The compensation categories appear to depend on the candidate's qualification.
+- The document may be intended for multiple eligible degree groups under one designation.
+- Some role details may be present in the original PDF but are not clearly represented in the extracted text.
+
+These interpretations need confirmation.
+
+### Questions
+1. Should compensation be stored as separate qualification-based salary conditions?
+2. How should the extractor handle text that is unreadable or incorrectly extracted from a PDF?
+3. Should unclear fields be flagged for manual verification instead of being guessed?
+
+---
+
+## 4. Input 3 â€” Relinns Technologies
+
+**Source:** Relinns â€” Placement Opportunity
+**Document type:** Employment opportunity proposal with multiple job descriptions
+**Pages reviewed:** 1â€“26
+
+### Observed
+- The document contains multiple technical and non-technical job profiles.
+- Listed profiles include MEAN/MERN Developer, AI Engineer, Quality Assurance, Business Development, Graphic Design, Content Writer, Product Management, Project Management and Digital Marketing.
+- The package section lists CTC of â‚¹6.00 LPA for both technical and non-technical profiles.
+- The training stipend is â‚¹20,000 per month.
+- The training period is six months.
+- The AI Engineer job description appears on page 16.
+- The AI Engineer profile mentions Python, AI/ML frameworks, NLP, APIs, data preprocessing, model evaluation and AI agents.
+- Eligibility and employment conditions are described in separate sections.
+- The document does not provide a clearly stated application deadline in the reviewed content.
+
+### Assumed
+- The common package information may apply to the listed profiles, but the exact applicability should be confirmed.
+- One source document may need to produce multiple vacancy records.
+- Some fields may be shared across all profiles, while others are specific to an individual role.
+
+These interpretations need confirmation.
+
+### Questions
+1. Should one PDF containing multiple roles produce multiple extracted job records?
+2. Should common salary and stipend information be attached to every role, or stored separately until applicability is confirmed?
+3. How should the extractor represent shared eligibility and employment conditions?
+
+---
+
+## 5. Field Table â€” Three Inputs
+
+| Field | Grazitti | Mindseekers | Relinns |
+|---|---|---|---|
+| Company | Grazitti Technologies | Mindseekers | Relinns |
+| Job role | Associate Analyst â€“ Cyber Security | Business Development Executive / Pre-Sales Executive | Multiple roles, including AI Engineer |
+| Location | Panchkula, Haryana | Not clearly available in extracted content | Not clearly available in reviewed sections |
+| Salary / CTC | Not stated | â‚¹8 LPA / â‚¹5.5 LPA by qualification | â‚¹6 LPA listed for technical and non-technical |
+| Eligibility | Bachelor's/Master's in a relevant technical discipline | Multiple degree categories | Final-year Bachelor's/Master's candidates can apply |
+| Deadline | Not stated | Not stated in extracted content | Not stated in reviewed content |
+
+**Note:** "Not stated" means the information was not found in the reviewed document content. It does not mean the value was explicitly provided as null or an empty field.
+
+---
+
+## 6. Initial Findings
+
+1. Placement documents have different layouts and levels of detail.
+2. A document may contain one job role or several job roles.
+3. Compensation can be missing or conditional on candidate qualifications.
+4. Eligibility criteria may include education, experience and other conditions.
+5. Some PDF text may be difficult to extract accurately.
+6. The extractor must not invent values for information that is absent or unclear.
+7. Uncertain or unreadable information should be flagged for manual review.
+
+---
+
+## 7. Current Open Questions
+
+- How should multiple roles in one document be represented?
+- How should qualification-dependent compensation be stored?
+- Should missing fields be represented differently from explicitly empty fields?
+- Which fields are mandatory for the placement team's workflow?
+- Who will verify extracted information when the source document is unclear?
+
+---
+
+## 8. Status
+
+- [x] Three source documents reviewed.
+- [x] Observations separated from assumptions.
+- [x] Questions prepared for the data owner.
+- [x] Initial field table created.
+- [ ] Findings reviewed with the placement data owner.
+- [ ] Remaining two input documents reviewed.
