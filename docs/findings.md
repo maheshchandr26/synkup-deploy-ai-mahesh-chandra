@@ -149,3 +149,33 @@ These interpretations need confirmation.
 - [x] Initial field table created.
 - [ ] Findings reviewed with the placement data owner.
 - [ ] Remaining two input documents reviewed.
+
+
+# Day 3 — First Gemini API Extraction
+
+### Experiment
+- **Input:** `grazitti_anonymized.pdf`
+- **Model:** `gemini-3.1-flash-lite`
+- **Input tokens:** 1,285
+- **Output tokens:** 172
+- **Total tokens:** 1,457
+- **Status:** Successful API response
+
+### Observed
+1. Gemini extracted the job title, experience eligibility, educational qualification and employment location.
+2. Salary, stipend, minimum CGPA and application deadline were returned as `null`.
+3. The company name was returned as `null`.
+4. PDF text inspection confirmed that the extracted document text does not contain the company name.
+5. The model returned structured JSON matching the requested schema.
+
+### Evaluation
+- The missing company name is an input-document limitation, not a confirmed model error.
+- The extraction must not infer a company name from the PDF filename.
+- Fields absent from the source should remain `null`.
+- The extracted values still require comparison with the original document before being treated as verified.
+
+### Technical Note
+The initial model `gemini-3.5-flash-lite` returned repeated HTTP 503 errors. Switching to `gemini-3.1-flash-lite` resulted in a successful extraction.
+
+### Next Improvement
+Investigate how trusted placement-cell metadata can supplement missing PDF information without mixing metadata with facts extracted from the document.
