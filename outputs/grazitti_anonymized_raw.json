@@ -1,0 +1,13 @@
+{
+    "source_file": "grazitti_anonymized.pdf",
+    "model": "gemini-3.1-flash-lite",
+    "timestamp_utc": "2026-12-04T14:48:54.762241+00:00",
+    "raw_response_text": "{\n  \"company_name\": null,\n  \"job_roles\": [\n    {\n      \"role_title\": \"Associate Analyst – Cyber Security\",\n      \"eligibility\": \"Freshers and candidates with up to 1 year of relevant experience in Cyber Security, Networking, IT Infrastructure or Security Operations. Candidates with up to 2 years of relevant experience may be considered based on technical competency.\",\n      \"qualification\": \"Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related technical discipline.\",\n      \"minimum_cgpa\": null,\n      \"salary_ctc\": null,\n      \"stipend\": null,\n      \"location\": \"Panchkula, Haryana\",\n      \"application_deadline\": null\n    }\n  ]\n}",
+    "token_usage": {
+        "input_tokens": 1285,
+        "output_tokens": 172,
+        "total_tokens": 1457
+    },
+    "cost_inr": 0.0,
+    "cost_note": "Actual API charge: ₹0.00 (Gemini API Free Tier). Google lists input and output as free of charge on this tier."
+}
