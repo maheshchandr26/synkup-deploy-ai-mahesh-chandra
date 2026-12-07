@@ -1,0 +1,21 @@
+﻿{
+  "case_id": "chicmic_ordinary",
+  "input": {
+    "source_file": "01-inputs/chicmic_anonymized.pdf"
+  },
+  "expected_output": {
+    "company_name": "ChicMic Studios",
+    "job_roles": [
+      {
+        "role_title": "QA, HTML",
+        "eligibility": "B.Tech/BCA/MCA/MSC; 60% in graduation/post-graduation and 10th, 12th; no backlogs",
+        "qualification": "B.Tech/BCA/MCA/MSC",
+        "minimum_cgpa": null,
+        "salary_ctc": "2.64 -3.6 LPA",
+        "stipend": "10K per month",
+        "location": "Mohali",
+        "application_deadline": null
+      }
+    ]
+  }
+}

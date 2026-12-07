@@ -1,0 +1,21 @@
+﻿{
+  "case_id": "grazitti_awkward",
+  "input": {
+    "source_file": "01-inputs/grazitti_anonymized.pdf"
+  },
+  "expected_output": {
+    "company_name": null,
+    "job_roles": [
+      {
+        "role_title": "Associate Analyst – Cyber Security",
+        "eligibility": "Freshers and candidates with up to 1 year of relevant experience in Cyber Security, Networking, IT Infrastructure or Security Operations. Candidates with up to 2 years of relevant experience may be considered based on technical competency.",
+        "qualification": "Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related technical discipline.",
+        "minimum_cgpa": null,
+        "salary_ctc": null,
+        "stipend": null,
+        "location": "Panchkula, Haryana",
+        "application_deadline": null
+      }
+    ]
+  }
+}
