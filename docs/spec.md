@@ -22,3 +22,28 @@ These examples preserve missing information as `null` rather than inventing valu
 - OPEN: Should missing and explicitly empty fields be represented differently in the final output?
 - OPEN: Should multiple job roles in one notice always be extracted as separate entries?
 - OPEN: How should ambiguous or conflicting eligibility information be represented?
+
+
+## Boundaries
+
+### IN SCOPE
+- Extract company name, job role, eligibility criteria, and qualification requirements from placement notices.
+- Extract salary/CTC, stipend, and location when available.
+- Return null and appropriate flags when information is missing or unclear.
+- Report CGPA requirements stated in the notice without deciding candidate eligibility.
+
+### OUT OF SCOPE
+- Application deadline extraction: Not essential for the initial 3-minute demo. Revisit if placement coordinators need deadline tracking.
+- Candidate eligibility decisions: The tool cannot make final eligibility decisions. Revisit if explicit decision rules are approved.
+- Automatic application submission: Requires user authorization and external portal integration. Revisit if an approved integration is needed.
+
+### PROVISIONAL
+- Handling notices containing multiple job roles separately.
+- Resolving conflicting or ambiguous eligibility requirements.
+- Distinguishing explicitly empty fields from missing fields.
+
+### Decision ownership
+The tool reports CGPA and eligibility requirements from the notice. The placement coordinator decides whether a student is eligible.
+
+### Tempted by, not built
+- Automatically recommending suitable jobs to students based on their academic profiles.
