@@ -47,3 +47,51 @@ The tool reports CGPA and eligibility requirements from the notice. The placemen
 
 ### Tempted by, not built
 - Automatically recommending suitable jobs to students based on their academic profiles.
+
+
+## Failure behaviour
+
+| Trigger | Response | What the caller sees | Flag |
+|---|---|---|---|
+| The uploaded file is not a valid input file | Reject | A message explaining that the file type or format is unsupported. | `invalid_file` |
+| A field does not parse or cannot be extracted reliably | Partial with a flag | The remaining extracted fields are returned; the uncertain field is null. | `field_parse_failed` |
+| The model API is down | Retry | The system retries the request; if it remains unavailable, the caller sees an error message. | `model_api_unavailable` |
+| The API returns HTTP 429 (too many requests) | Retry | The system waits and retries; if the limit persists, the caller sees a temporary-unavailability message. | `rate_limited` |
+| The JSON response is invalid or cut off | Retry | The system retries once; if the response is still invalid, the caller sees an extraction error. | `invalid_model_json` |
+| The input is longer than the model can read in one call | Reject | The caller sees a message that the notice is too long to process in one request. | `input_too_long` |
+
+
+## Model plan
+
+### Model
+- Primary model: `gemini-3.1-flash-lite`.
+- API provider: Google Gemini API.
+- The model is used to extract structured placement information from notice text.
+
+### Token budget and pricing
+- Maximum input budget per run: 20,000 tokens.
+- Maximum output budget per run: 2,000 tokens.
+- Free tier: Google lists these model calls as free of charge within applicable free-tier limits.
+- Paid Standard input rate: approximately INR 23.13 per 1 million tokens.
+- Paid Standard output rate: approximately INR 138.75 per 1 million tokens.
+- INR estimates use an approximate exchange rate and may change.
+
+### Reuse and caching
+- Reuse the same extraction prompt and output schema between calls.
+- Reuse locally extracted PDF text where possible instead of extracting it repeatedly.
+- Do not assume API-side prompt caching is available or guaranteed.
+
+### Cheaper processing and fallback rule
+- Use Python rules for file-type validation, empty-input checks, and input-length checks without calling the model.
+- Use local PDF text extraction before calling Gemini.
+- Send only the text needed for structured extraction.
+- Do not automatically switch to another model if a request fails.
+- Retry temporary API failures within a limited retry policy.
+- Any alternative model must be tested and approved before use.
+
+
+### Cost cap per run
+- Set a maximum budget of INR 1 per run for paid Standard usage.
+- Enforce the input and output token limits before and during generation.
+- Stop processing when the token or cost budget is exceeded.
+- Record actual token usage after each successful response.
