@@ -179,3 +179,107 @@ The initial model `gemini-3.5-flash-lite` returned repeated HTTP 503 errors. Swi
 
 ### Next Improvement
 Investigate how trusted placement-cell metadata can supplement missing PDF information without mixing metadata with facts extracted from the document.
+# Day 4 — Testing with Broken Inputs
+
+## Experiment
+
+**Clean input:** `01-inputs/chicmic_anonymized.pdf`  
+**Company:** ChicMic Studios  
+**Model:** `gemini-3.1-flash-lite`  
+**Test variants:** 6  
+**Results saved in:** `data/dirty/results.json`
+
+Six deliberately modified versions of the clean placement notice were created. Each variant was passed through the existing extractor without correcting the input.
+
+## Test Results
+
+### 1. Missing CTC — `01_missing_ctc.pdf`
+
+**Input change:** Removed the CTC field.
+
+**Observed output:**
+- `salary_ctc` returned as `null`.
+- The `salary_missing` flag was added.
+- Other fields, including company, role and location, were extracted.
+
+**Label:** Correct handling of missing information.
+
+### 2. Empty Location — `02_empty_location.pdf`
+
+**Input change:** Kept the `Location:` label but removed its value.
+
+**Observed output:**
+- `location` returned as `Mohali, Punjab`.
+- The document also mentions the company's office in Mohali, Punjab, elsewhere.
+- The extractor may have used that other information to fill the empty location field.
+
+**Label:** Potential cross-section inference; requires investigation.
+
+### 3. Changed CTC Unit — `03_changed_ctc_unit.pdf`
+
+**Input change:** Changed the CTC representation to `Rs 2,64,000 - Rs 3,60,000 p.a.`.
+
+**Observed output:**
+- The extractor returned `Rs 2,64,000 - Rs 3,60,000 p.a.`.
+- The value was preserved in the salary field.
+- No conversion to LPA was performed.
+
+**Label:** Successful value capture; unit normalization not performed.
+
+### 4. Line Break in Company Name — `04_split_company_name.pdf`
+
+**Input change:** Split `ChicMic Studios` across two lines.
+
+**Observed output:**
+- The extractor returned `ChicMic Studios`.
+- Other important fields were also extracted.
+
+**Label:** Successful extraction despite line break.
+
+### 5. Second Job Role — `05_second_role.pdf`
+
+**Input change:** Added a second role titled `AI Developer`.
+
+**Observed output:**
+- Both `QA, HTML` and `AI Developer` were returned.
+- The second role's eligibility, qualification, salary, stipend and location were `null`.
+- The `salary_missing` flag was added.
+
+**Label:** Multiple roles detected; second role has incomplete information.
+
+### 6. Hinglish Line — `06_hinglish_line.pdf`
+
+**Input change:** Added the Hinglish sentence: `Candidates ko basic HTML aur testing ki knowledge honi chahiye.`
+
+**Observed output:**
+- The extractor returned the existing English eligibility information.
+- The added Hinglish sentence was not included in the eligibility field.
+- No explicit language-related warning was returned.
+
+**Label:** Hinglish information not captured.
+
+## Initial Findings
+
+1. The extractor correctly represented missing CTC as `null` and added a warning flag.
+2. An empty location field may be populated using information elsewhere in the document. This needs investigation because the extractor should not invent or assume field values.
+3. The extractor preserved a changed salary representation without normalizing its unit.
+4. A company name split across lines was successfully reconstructed.
+5. The extractor detected an additional job role, but fields absent for that role remained `null`.
+6. The added Hinglish eligibility information was not captured.
+7. Successful JSON generation does not necessarily mean every source detail was extracted correctly.
+
+## Next Questions
+
+1. Should information elsewhere in a document be allowed to populate an empty field?
+2. Should salary values be normalized into a consistent unit, or preserved exactly as written?
+3. How should the extractor flag incomplete information for an additional role?
+4. Should mixed-language eligibility information be supported?
+
+## Status
+
+- [x] Six broken variants created in `data/dirty/`.
+- [x] All six variants processed using the existing extractor.
+- [x] Actual extraction results saved in `data/dirty/results.json`.
+- [x] Observations and initial labels recorded.
+- [ ] Broken-input findings reviewed before making extractor changes.
+

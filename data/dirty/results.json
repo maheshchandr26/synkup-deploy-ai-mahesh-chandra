@@ -1,0 +1,143 @@
+{
+  "01_missing_ctc.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC with 60% in graduation/post-graduation and 10th, 12th. No backlogs.",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": "60%",
+          "salary_ctc": null,
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "salary_missing"
+      ]
+    }
+  },
+  "02_empty_location.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, Pass out percentage of 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali, Punjab"
+        }
+      ],
+      "flags": [
+        "Training and job is in office",
+        "Internship and job only",
+        "No standalone internships"
+      ]
+    }
+  },
+  "03_changed_ctc_unit.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "Pass out percentage of 60% in graduation/post-graduation and 10th, 12th. No backlogs.",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "Rs 2,64,000 - Rs 3,60,000 p.a.",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office and not work from home",
+        "Opportunity is for internship and job only",
+        "No standalone internships"
+      ]
+    }
+  },
+  "04_split_company_name.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office",
+        "Not work from home",
+        "Internship and job only",
+        "No standalone internships"
+      ]
+    }
+  },
+  "05_second_role.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        },
+        {
+          "role_title": "AI Developer",
+          "eligibility": null,
+          "qualification": null,
+          "minimum_cgpa": null,
+          "salary_ctc": null,
+          "stipend": null,
+          "location": null
+        }
+      ],
+      "flags": [
+        "Training and job is in office and not work from home",
+        "Internship and job only",
+        "No standalone internships",
+        "salary_missing"
+      ]
+    }
+  },
+  "06_hinglish_line.pdf": {
+    "status": "success",
+    "output": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, Pass out percentage of 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": "60%",
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office and not work from home",
+        "Opportunity is for internship and job only",
+        "Do not offer internships as standalone positions"
+      ]
+    }
+  }
+}
