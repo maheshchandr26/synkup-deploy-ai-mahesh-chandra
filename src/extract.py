@@ -8,6 +8,8 @@ from pypdf import PdfReader
 from google import genai
 from google.genai import types
 
+from src.models import ExtractionResult
+
 
 # Load environment configuration
 load_dotenv()
@@ -16,7 +18,7 @@ API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
 
-# Expected extraction structure
+# Expected Gemini extraction structure
 RESPONSE_SCHEMA = {
     "type": "OBJECT",
     "properties": {
@@ -57,26 +59,10 @@ RESPONSE_SCHEMA = {
 }
 
 
-PROMPT = """
-You are a careful placement notice information extractor.
-
-Extract information only from the supplied document text.
-
-Rules:
-1. Never invent missing information.
-2. Use null when a field is not explicitly available.
-3. Keep salary and stipend separate.
-4. Do not confuse different job roles.
-5. Do not assume one role's eligibility or salary applies to another.
-6. Preserve salary figures and units exactly as written.
-7. If multiple roles exist, create a separate entry for each role.
-8. Do not use external knowledge.
-9. Do not extract application deadlines.
-
-Return only the requested structured JSON.
-
-DOCUMENT TEXT:
-"""
+# Load external prompt
+PROMPT = Path(__file__).with_name("prompt.txt").read_text(
+    encoding="utf-8-sig"
+)
 
 
 def extract_pdf_text(pdf_path):
@@ -128,7 +114,7 @@ def validate_output(data):
                     f"Missing key '{key}' in job role {index}"
                 )
 
-    # Create flags list if it is absent
+    # Create flags list if absent
     data.setdefault("flags", [])
 
     if not isinstance(data["flags"], list):
@@ -170,6 +156,7 @@ def extract_notice(pdf_path):
 
     client = genai.Client(api_key=API_KEY)
 
+    # Initial Gemini request
     response = client.models.generate_content(
         model=MODEL,
         contents=PROMPT + document_text,
@@ -180,21 +167,51 @@ def extract_notice(pdf_path):
         ),
     )
 
-    if not response.text:
-        raise RuntimeError(
-            "Gemini returned an empty response"
+    # Validate the initial response using Pydantic
+    try:
+        extracted_data = ExtractionResult.model_validate_json(
+            response.text or ""
         )
 
-    try:
-        extracted_data = json.loads(response.text)
-    except json.JSONDecodeError as error:
-        raise ValueError(
-            "Gemini returned invalid JSON"
-        ) from error
+    except Exception as first_error:
 
-    validate_output(extracted_data)
+        # Retry once with the validation error
+        retry_prompt = (
+            PROMPT
+            + document_text
+            + "\n\nYour previous response failed validation."
+            + "\nCorrect the JSON using this validation error:"
+            + str(first_error)
+            + "\nReturn only valid JSON."
+        )
 
-    return extracted_data
+        retry_response = client.models.generate_content(
+            model=MODEL,
+            contents=retry_prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=RESPONSE_SCHEMA,
+                temperature=0,
+            ),
+        )
+
+        # Validate the retry response
+        try:
+            extracted_data = ExtractionResult.model_validate_json(
+                retry_response.text or ""
+            )
+
+        except Exception:
+            return {
+                "company_name": None,
+                "job_roles": [],
+                "flags": ["shape_invalid"],
+            }
+
+    # Apply existing business validation
+    result = validate_output(extracted_data.model_dump())
+
+    return result
 
 
 if __name__ == "__main__":

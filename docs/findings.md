@@ -283,3 +283,44 @@ Six deliberately modified versions of the clean placement notice were created. E
 - [x] Observations and initial labels recorded.
 - [ ] Broken-input findings reviewed before making extractor changes.
 
+
+## Day 5 — Prompt and output validation experiment
+
+### Objective
+Test whether strengthening the prompt's anti-inference instruction reduces unsupported extracted values.
+
+### Baseline
+Three placement notices were processed using the original prompt:
+- ChicMic: Successful extraction.
+- Grazitti: Successful extraction; company_name, salary_ctc and stipend were null.
+- Mindseekers: Successful extraction; two roles with separate salary packages.
+
+Saved in `evals/prompt_comparison/before.json`.
+
+### Prompt change
+Replaced the first rule:
+
+"Never invent missing information."
+
+With:
+
+"Never infer missing values from unrelated sections or general company descriptions. Extract a value only when it is explicitly supported by the document; otherwise use null."
+
+All other prompt instructions remained unchanged.
+
+### After experiment
+- ChicMic: HTTP 503; comparison inconclusive.
+- Grazitti: No observable change in extracted output.
+- Mindseekers: No observable change in extracted output.
+
+Saved in `evals/prompt_comparison/after.json`.
+
+### Conclusion
+The revised prompt produced no observable output improvement on the two successfully compared documents.
+
+The ChicMic comparison could not be completed because of Gemini API unavailability.
+
+More examples are required before concluding whether the revised instruction improves extraction reliability.
+
+### Status
+Experiment completed. No extractor logic changes made during this experiment.

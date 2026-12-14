@@ -1,0 +1,62 @@
+{
+  "chicmic_anonymized.pdf": {
+    "company_name": "ChicMic Studios",
+    "job_roles": [
+      {
+        "role_title": "QA, HTML",
+        "eligibility": "Pass out percentage of 60% in graduation/post-graduation and 10th, 12th. No backlogs.",
+        "qualification": "B.Tech/BCA/MCA/MSC",
+        "minimum_cgpa": null,
+        "salary_ctc": "2.64 -3.6 LPA",
+        "stipend": "10K per month",
+        "location": "Mohali"
+      }
+    ],
+    "flags": [
+      "Training and job is in office and not work from home",
+      "Opportunity is for internship and job only",
+      "Do not offer internships as standalone positions"
+    ]
+  },
+  "grazitti_anonymized.pdf": {
+    "company_name": null,
+    "job_roles": [
+      {
+        "role_title": "Associate Analyst – Cyber Security",
+        "eligibility": "Freshers and candidates with up to 1 year of relevant experience in Cyber Security, Networking, IT Infrastructure or Security Operations. Candidates with up to 2 years of relevant experience may be considered based on technical competency.",
+        "qualification": "Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related technical discipline.",
+        "minimum_cgpa": null,
+        "salary_ctc": null,
+        "stipend": null,
+        "location": "Panchkula, Haryana"
+      }
+    ],
+    "flags": [
+      "salary_missing"
+    ]
+  },
+  "mindseekers_anonymized.pdf": {
+    "company_name": "Mindseekers",
+    "job_roles": [
+      {
+        "role_title": "Business Development Executive / Pre-Sales Executive",
+        "eligibility": "Freshers or experienced (preference to experienced)",
+        "qualification": "Btech (CSE, IT, etc), MCA, MBA",
+        "minimum_cgpa": null,
+        "salary_ctc": "₹8.0 LPA [₹6.0 LPA (Fixed) + ₹2.0 LPA (Variable)]",
+        "stipend": null,
+        "location": null
+      },
+      {
+        "role_title": "Business Development Executive / Pre-Sales Executive",
+        "eligibility": "Freshers or experienced (preference to experienced)",
+        "qualification": "BBA, BCA",
+        "minimum_cgpa": null,
+        "salary_ctc": "₹5.5 LPA [₹4.5 LPA (Fixed) + ₹1.0 LPA (Variable)]",
+        "stipend": null,
+        "location": null
+      }
+    ],
+    "flags": []
+  }
+}
