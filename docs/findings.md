@@ -324,3 +324,59 @@ More examples are required before concluding whether the revised instruction imp
 
 ### Status
 Experiment completed. No extractor logic changes made during this experiment.
+
+
+## Day 14 — Performance, Token Usage and Cost
+
+### Test setup
+- Input: `chicmic_anonymized.pdf`
+- Model: `gemini-3.1-flash-lite`
+- Runs: 2
+- Both runs produced identical extraction results.
+
+### Performance results
+
+| Metric | Run 1 | Run 2 |
+|---|---:|---:|
+| PDF extraction (s) | 0.10396 | 0.06230 |
+| Gemini API (s) | 4.93620 | 5.28288 |
+| Pydantic validation (s) | 0.000114 | 0.000028 |
+| Business validation (s) | 0.000015 | 0.000011 |
+| Total (s) | 5.51835 | 5.50028 |
+
+Average total time: approximately 5.51 seconds.
+
+Gemini API calls dominate execution time.
+
+### Token usage
+
+| Metric | Run 1 | Run 2 |
+|---|---:|---:|
+| Input tokens | 725 | 725 |
+| Output tokens | 167 | 167 |
+| Cached tokens | 0 | 0 |
+
+### Cost estimate
+
+Standard paid-tier pricing used:
+- Input: $0.25 per million tokens.
+- Output: $1.50 per million tokens.
+- Cached input: $0.025 per million tokens.
+
+Cost per run:
+
+(725 × 0.25 + 167 × 1.50) / 1,000,000
+= $0.00043175
+
+Estimated cost per 1,000 similar extractions:
+= $0.43175
+
+The model's Free Tier lists input and output as free of charge.
+Actual billing depends on the API project's billing tier.
+
+### Observations
+1. Both runs returned identical structured extraction results.
+2. Gemini API latency was much higher than local processing time.
+3. No cached tokens were reported.
+4. PDF extraction and validation took very little time.
+5. This is a two-run experiment on one PDF, not a general performance benchmark.

@@ -1,5 +1,5 @@
 
-from src.extract import validate_output
+from src.extract import validate_output, parse_minimum_cgpa
 from src import extract as extract_module
 
 def test_extraction_output_has_all_required_keys():
@@ -139,3 +139,8 @@ def test_invalid_response_after_retry_returns_shape_invalid(
         "flags": ["shape_invalid"],
     }
     assert fake_models.calls == 2
+def test_cgpa_parsing():
+    assert parse_minimum_cgpa("CGPA 7.5") == "7.5"
+    assert parse_minimum_cgpa("7.5 CGPA") == "7.5"
+    assert parse_minimum_cgpa("min CGPA: 8.25") == "8.25"
+    assert parse_minimum_cgpa("6 LPA") is None
