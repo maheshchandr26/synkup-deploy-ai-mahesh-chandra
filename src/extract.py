@@ -95,6 +95,29 @@ def parse_minimum_cgpa(value):
             return match.group(1)
 
     return None
+def sanitize_minimum_cgpa(extracted_value, document_text):
+    """
+    Keep a CGPA value only when the source explicitly supports it.
+    A general percentage such as 60% must not become a CGPA.
+    """
+    source_cgpa = parse_minimum_cgpa(document_text)
+
+    if source_cgpa is None or extracted_value is None:
+        return None
+
+    match = re.fullmatch(
+        r"\s*(\d+(?:\.\d+)?)\s*(?:CGPA)?\s*",
+        str(extracted_value),
+        re.IGNORECASE,
+    )
+
+    if not match:
+        return None
+
+    if match.group(1) != source_cgpa:
+        return None
+
+    return source_cgpa
 def validate_output(data):
     required_top_level = [
         "company_name",
@@ -275,9 +298,28 @@ def extract_notice(pdf_path, metrics=None):
     )
 
     # Stage 4: Business validation
+    # Stage 4: Source-evidence validation
     stage_start = time.perf_counter()
 
-    result = validate_output(extracted_data.model_dump())
+    extracted_payload = extracted_data.model_dump()
+
+    for role in extracted_payload["job_roles"]:
+      role["minimum_cgpa"] = sanitize_minimum_cgpa(
+          role["minimum_cgpa"],
+           document_text,
+      )
+
+    # Stage 5: Business validation
+    business_start = time.perf_counter()
+
+    result = validate_output(extracted_payload)
+
+    metrics["business_validation_seconds"] = (
+      time.perf_counter() - business_start
+    )
+    metrics["total_seconds"] = time.perf_counter() - total_start
+
+    return result
 
     metrics["business_validation_seconds"] = (
         time.perf_counter() - stage_start

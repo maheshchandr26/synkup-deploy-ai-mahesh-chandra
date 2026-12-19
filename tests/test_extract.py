@@ -3,6 +3,7 @@ from src.extract import validate_output, parse_minimum_cgpa
 from src import extract as extract_module
 from hypothesis import given, strategies as st
 from src.batch import run_batch
+
 def test_extraction_output_has_all_required_keys():
     sample = {
         "company_name": "ChicMic Studios",
@@ -75,7 +76,12 @@ class FakeModels:
         return type("Response", (), {"text": response})()
 
 
-def setup_fake_gemini(monkeypatch, tmp_path, responses):
+def setup_fake_gemini(
+    monkeypatch,
+    tmp_path,
+    responses,
+    document_text="Sample notice",
+):
     pdf_path = tmp_path / "notice.pdf"
     pdf_path.write_bytes(b"fake pdf")
 
@@ -84,10 +90,14 @@ def setup_fake_gemini(monkeypatch, tmp_path, responses):
 
     monkeypatch.setattr(extract_module, "API_KEY", "test-key")
     monkeypatch.setattr(
-        extract_module, "extract_pdf_text", lambda path: "Sample notice"
+        extract_module,
+        "extract_pdf_text",
+        lambda path: document_text,
     )
     monkeypatch.setattr(
-        extract_module.genai, "Client", lambda api_key: fake_client
+        extract_module.genai,
+        "Client",
+        lambda api_key: fake_client,
     )
 
     return pdf_path, fake_models
@@ -232,3 +242,39 @@ def test_batch_skips_already_processed_files(tmp_path):
 
     # Only two unique PDFs should have reached the extractor.
     assert len(calls) == 2
+def test_percentage_requirement_is_not_extracted_as_minimum_cgpa(
+    monkeypatch,
+    tmp_path,
+):
+    response = """
+    {
+        "company_name": "ChicMic Studios",
+        "job_roles": [{
+            "role_title": "QA, HTML",
+            "eligibility": "60% in graduation/post-graduation",
+            "qualification": "B.Tech/BCA/MCA/MSC",
+            "minimum_cgpa": "60%",
+            "salary_ctc": "2.64 -3.6 LPA",
+            "stipend": "10K per month",
+            "location": "Mohali"
+        }],
+        "flags": []
+    }
+    """
+
+    document_text = """
+    Job Title: QA, HTML
+    Pass out percentage of 60% in graduation/post-graduation
+    and 10th, 12th.
+    """
+
+    pdf_path, _ = setup_fake_gemini(
+        monkeypatch,
+        tmp_path,
+        [response],
+        document_text=document_text,
+    )
+
+    result = extract_module.extract_notice(pdf_path)
+
+    assert result["job_roles"][0]["minimum_cgpa"] is None
