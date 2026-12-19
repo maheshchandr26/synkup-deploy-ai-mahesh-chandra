@@ -1,0 +1,6 @@
+google-genai
+pypdf
+python-dotenv
+pydantic
+pytest
+hypothesis
