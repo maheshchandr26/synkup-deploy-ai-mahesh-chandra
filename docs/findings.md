@@ -380,3 +380,35 @@ Actual billing depends on the API project's billing tier.
 3. No cached tokens were reported.
 4. PDF extraction and validation took very little time.
 5. This is a two-run experiment on one PDF, not a general performance benchmark.
+
+<!-- DAY15 REPEATABILITY START -->
+## Day 15 — Five-run extraction repeatability
+
+**Input:** `01-inputs\chicmic_anonymized.pdf`
+**Runs:** 5
+
+### Field stability
+
+| Field | Stable? | Note |
+|---|---|---|
+| company_name | Yes | Same value in all 5 runs. |
+| role_title | Yes | Same value in all 5 runs. |
+| eligibility | Yes | Same value in all 5 runs. |
+| qualification | Yes | Same value in all 5 runs. |
+| minimum_cgpa | Yes | Same value in all 5 runs. |
+| salary_ctc | Yes | Same value in all 5 runs. |
+| stipend | Yes | Same value in all 5 runs. |
+| location | Yes | Same value in all 5 runs. |
+| flags | Yes | Same value in all 5 runs. |
+
+### Observation
+
+Stability was measured by comparing the extracted field values across five independent Gemini requests. A stable field had identical values in every run. A varying field had more than one distinct value. This is an observation from one input, not proof of general model determinism.
+
+**Raw results:** `outputs\repeatability\chicmic_5_runs.json`
+### Observation
+
+All nine tracked fields remained stable across five independent extraction runs using the same ChicMic PDF. No variation was observed in the extracted company name, job details, salary, stipend, location or flags.
+
+This indicates consistent output for this particular input and experiment. However, five identical runs do not establish that the model will always produce identical results for other placement notices.
+<!-- DAY15 REPEATABILITY END -->

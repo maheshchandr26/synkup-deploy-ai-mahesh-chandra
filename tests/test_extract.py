@@ -1,7 +1,8 @@
 
 from src.extract import validate_output, parse_minimum_cgpa
 from src import extract as extract_module
-
+from hypothesis import given, strategies as st
+from src.batch import run_batch
 def test_extraction_output_has_all_required_keys():
     sample = {
         "company_name": "ChicMic Studios",
@@ -144,3 +145,90 @@ def test_cgpa_parsing():
     assert parse_minimum_cgpa("7.5 CGPA") == "7.5"
     assert parse_minimum_cgpa("min CGPA: 8.25") == "8.25"
     assert parse_minimum_cgpa("6 LPA") is None
+
+@given(
+    salary=st.one_of(
+        st.none(),
+        st.text(max_size=30),
+    )
+)
+def test_salary_missing_flag_property(salary):
+    """
+    Whenever any job role has salary_ctc=None,
+    the output must contain salary_missing.
+    """
+
+    sample = {
+        "company_name": "Test Company",
+        "job_roles": [
+            {
+                "role_title": "AI Engineer",
+                "eligibility": "Freshers",
+                "qualification": "B.Tech",
+                "minimum_cgpa": None,
+                "salary_ctc": salary,
+                "stipend": None,
+                "location": "Mohali",
+            }
+        ],
+        "flags": [],
+    }
+
+    result = validate_output(sample)
+
+    if salary is None:
+        assert "salary_missing" in result["flags"]
+    else:
+        assert "salary_missing" not in result["flags"]
+
+
+def test_batch_skips_already_processed_files(tmp_path):
+    input_dir = tmp_path / "inputs"
+    output_dir = tmp_path / "outputs"
+    manifest = tmp_path / "manifest.json"
+
+    input_dir.mkdir()
+
+    (input_dir / "first.pdf").write_bytes(b"first PDF")
+    (input_dir / "second.pdf").write_bytes(b"second PDF")
+    (input_dir / "duplicate.pdf").write_bytes(b"first PDF")
+
+    calls = []
+
+    def fake_extractor(pdf_path):
+        calls.append(pdf_path.name)
+
+        return {
+            "company_name": "Test Company",
+            "job_roles": [
+                {"role_title": "AI Engineer"}
+            ],
+            "flags": [],
+        }
+
+    first = run_batch(
+        input_dir,
+        output_dir,
+        manifest,
+        extractor=fake_extractor,
+    )
+
+    second = run_batch(
+        input_dir,
+        output_dir,
+        manifest,
+        extractor=fake_extractor,
+    )
+
+    assert first["document_count"] == 2
+    assert first["processed_count"] == 2
+    assert first["skipped_count"] == 1
+
+    assert second["document_count"] == 2
+    assert second["processed_count"] == 0
+    assert second["skipped_count"] == 3
+
+    assert first["job_role_count"] == second["job_role_count"] == 2
+
+    # Only two unique PDFs should have reached the extractor.
+    assert len(calls) == 2
