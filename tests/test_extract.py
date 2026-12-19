@@ -278,3 +278,103 @@ def test_percentage_requirement_is_not_extracted_as_minimum_cgpa(
     result = extract_module.extract_notice(pdf_path)
 
     assert result["job_roles"][0]["minimum_cgpa"] is None
+def test_explicitly_blank_location_is_detected():
+    text = """
+    Company Office: Mohali, Punjab
+    Job Title: QA, HTML
+    Location:
+    Training is in office.
+    """
+
+    assert extract_module.has_explicitly_blank_location(text)
+
+
+def test_non_empty_location_is_not_detected_as_blank():
+    text = """
+    Job Title: AI Developer
+    Location: Mohali
+    """
+
+    assert not extract_module.has_explicitly_blank_location(text)
+
+
+def test_blank_location_does_not_use_company_office_address(
+    monkeypatch,
+    tmp_path,
+):
+    response = """
+    {
+        "company_name": "ChicMic Studios",
+        "job_roles": [{
+            "role_title": "QA, HTML",
+            "eligibility": "BCA",
+            "qualification": "BCA",
+            "minimum_cgpa": null,
+            "salary_ctc": "2.64 -3.6 LPA",
+            "stipend": "10K per month",
+            "location": "Mohali, Punjab"
+        }],
+        "flags": []
+    }
+    """
+
+    document_text = """
+    Company Office: Mohali, Punjab
+    Job Title: QA, HTML
+    Location:
+    """
+
+    pdf_path, _ = setup_fake_gemini(
+        monkeypatch,
+        tmp_path,
+        [response],
+        document_text=document_text,
+    )
+
+    result = extract_module.extract_notice(pdf_path)
+
+    assert result["job_roles"][0]["location"] is None
+def test_hinglish_eligibility_and_qualification_are_separate(
+    monkeypatch,
+    tmp_path,
+):
+    response = """
+    {
+        "company_name": "ChicMic Studios",
+        "job_roles": [{
+            "role_title": "QA, HTML",
+            "eligibility": "Candidates ko basic HTML aur testing ki knowledge honi chahiye. 60% in graduation/post-graduation. No backlogs.",
+            "qualification": "B.Tech/BCA/MCA/MSC",
+            "minimum_cgpa": null,
+            "salary_ctc": "2.64 -3.6 LPA",
+            "stipend": "10K per month",
+            "location": "Mohali"
+        }],
+        "flags": []
+    }
+    """
+
+    document_text = """
+    Job Title: QA, HTML
+    Candidates ko basic HTML aur testing ki knowledge honi chahiye.
+    B.Tech/BCA/MCA/MSC
+    Pass out percentage of 60% in graduation/post-graduation
+    and 10th, 12th. No backlogs.
+    Location: Mohali
+    """
+
+    pdf_path, _ = setup_fake_gemini(
+        monkeypatch,
+        tmp_path,
+        [response],
+        document_text=document_text,
+    )
+
+    result = extract_module.extract_notice(pdf_path)
+    role = result["job_roles"][0]
+
+    assert "Candidates ko basic HTML" in role["eligibility"]
+    assert "60%" in role["eligibility"]
+    assert "No backlogs" in role["eligibility"]
+    assert role["qualification"] == "B.Tech/BCA/MCA/MSC"
+    assert role["minimum_cgpa"] is None

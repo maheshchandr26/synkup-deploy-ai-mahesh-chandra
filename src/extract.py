@@ -118,6 +118,15 @@ def sanitize_minimum_cgpa(extracted_value, document_text):
         return None
 
     return source_cgpa
+def has_explicitly_blank_location(document_text):
+    """
+    Detect an explicitly blank Location: field.
+
+    Only matches a Location label whose value is empty
+    on the same line.
+    """
+    pattern = r"(?im)^[ \t]*Location[ \t]*:[ \t]*$"
+    return bool(re.search(pattern, document_text))
 def validate_output(data):
     required_top_level = [
         "company_name",
@@ -304,10 +313,18 @@ def extract_notice(pdf_path, metrics=None):
     extracted_payload = extracted_data.model_dump()
 
     for role in extracted_payload["job_roles"]:
-      role["minimum_cgpa"] = sanitize_minimum_cgpa(
-          role["minimum_cgpa"],
-           document_text,
-      )
+        role["minimum_cgpa"] = sanitize_minimum_cgpa(
+            role["minimum_cgpa"],
+            document_text,
+        )
+
+# Do not substitute company office address for a blank job location.
+# Apply this document-level safeguard only for a single-role notice.
+    if (
+        len(extracted_payload["job_roles"]) == 1
+        and has_explicitly_blank_location(document_text)
+    ):
+        extracted_payload["job_roles"][0]["location"] = None
 
     # Stage 5: Business validation
     business_start = time.perf_counter()

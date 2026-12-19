@@ -1,0 +1,171 @@
+[
+  {
+    "case_id": "chicmic_ordinary",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, Pass out percentage of 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": []
+    }
+  },
+  {
+    "case_id": "grazitti_awkward",
+    "prediction": {
+      "company_name": null,
+      "job_roles": [
+        {
+          "role_title": "Associate Analyst – Cyber Security",
+          "eligibility": "Freshers and candidates with up to 1 year of relevant experience in Cyber Security, Networking, IT Infrastructure or Security Operations. Candidates with up to 2 years of relevant experience may be considered based on technical competency.",
+          "qualification": "Bachelor's/Master's degree in Computer Science, Information Technology, Computer Applications or a related technical discipline.",
+          "minimum_cgpa": null,
+          "salary_ctc": null,
+          "stipend": null,
+          "location": "Panchkula, Haryana"
+        }
+      ],
+      "flags": [
+        "salary_missing"
+      ]
+    }
+  },
+  {
+    "case_id": "dirty_missing_ctc",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": null,
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office",
+        "Not work from home",
+        "Internship and job only",
+        "salary_missing"
+      ]
+    }
+  },
+  {
+    "case_id": "dirty_empty_location",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "Pass out percentage of 60% in graduation/post-graduation and 10th, 12th. No backlogs.",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali, Punjab"
+        }
+      ],
+      "flags": []
+    }
+  },
+  {
+    "case_id": "dirty_changed_ctc_unit",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "Rs 2,64,000 - Rs 3,60,000 p.a.",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office",
+        "Internship and job only",
+        "No standalone internships"
+      ]
+    }
+  },
+  {
+    "case_id": "dirty_split_company_name",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, Pass out percentage of 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": []
+    }
+  },
+  {
+    "case_id": "dirty_second_role",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "B.Tech/BCA/MCA/MSC, 60% in graduation/post-graduation and 10th, 12th, No backlogs",
+          "qualification": "B.Tech/BCA/MCA/MSC",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        },
+        {
+          "role_title": "AI Developer",
+          "eligibility": null,
+          "qualification": null,
+          "minimum_cgpa": null,
+          "salary_ctc": null,
+          "stipend": null,
+          "location": null
+        }
+      ],
+      "flags": [
+        "salary_missing"
+      ]
+    }
+  },
+  {
+    "case_id": "dirty_hinglish_line",
+    "prediction": {
+      "company_name": "ChicMic Studios",
+      "job_roles": [
+        {
+          "role_title": "QA, HTML",
+          "eligibility": "Candidates ko basic HTML aur testing ki knowledge honi chahiye. No backlogs.",
+          "qualification": "B.Tech/BCA/MCA/MSC with 60% in graduation/post-graduation and 10th, 12th",
+          "minimum_cgpa": null,
+          "salary_ctc": "2.64 -3.6 LPA",
+          "stipend": "10K per month",
+          "location": "Mohali"
+        }
+      ],
+      "flags": [
+        "Training and job is in office and not work from home",
+        "Opportunity is for internship and job only"
+      ]
+    }
+  }
+]

@@ -2,8 +2,8 @@
 
 Extract information only from the supplied document text.
 
-Rules:
-1. Never infer missing values from unrelated sections or general company descriptions. Extract a value only when it is explicitly supported by the document; otherwise use null.
+GENERAL RULES:
+1. Never infer missing values from unrelated sections or general company descriptions.
 2. Use null when a field is not explicitly available.
 3. Keep salary and stipend separate.
 4. Do not confuse different job roles.
@@ -12,6 +12,21 @@ Rules:
 7. If multiple roles exist, create a separate entry for each role.
 8. Do not use external knowledge.
 9. Do not extract application deadlines.
+
+FIELD DEFINITIONS:
+
+- role_title: The job title or position name.
+- qualification: Only the required degree, diploma, or educational qualification names (for example, B.Tech, BCA, MCA, M.Sc.). Do not include percentages, CGPA, backlogs, experience, skills, or other eligibility conditions.
+- eligibility: All stated conditions for applying, including degree requirements, minimum percentages, CGPA, backlogs, experience, skills, language requirements, and other candidate requirements. Preserve the meaning of the original text, including Hinglish statements. Do not omit a condition simply because it is written in a different language.
+- minimum_cgpa: Extract only an explicitly stated minimum CGPA. A percentage such as 60% is not a CGPA.
+- salary_ctc: The stated salary or CTC. Do not use stipend here.
+- stipend: The stated stipend. Do not use salary or CTC here.
+- location: The explicitly stated job/work location for this role. Do not substitute the company's registered office, headquarters, or office address unless the document explicitly identifies it as the job location. If a job-location field is present but blank, return null. If no job location is stated, return null.
+
+IMPORTANT:
+A company's office address and a job's work location are different pieces of information. Never use one as a substitute for the other.
+Keep qualification and eligibility separate. A percentage requirement belongs in eligibility, not qualification.
+Preserve all supported eligibility conditions, including mixed-language or Hinglish text. Do not invent translations or additional requirements.
 
 Return only the requested structured JSON.
 
